@@ -67,7 +67,7 @@ export default function Painel(){
             if (dadosPainel[0] == undefined ) return
             await painelControler.falarPaciente(dadosPainel[0]?.NomeUsuario, dadosPainel[0]?.DscSiglaSala)
         }
-        falarNovoPaciente()
+        // falarNovoPaciente()
     }, [dadosPainel])
 
 
@@ -92,7 +92,7 @@ export default function Painel(){
 
             <div className='painelContent flex-center' style={{backgroundColor:'#ffffff', flexDirection: "column", alignItems: 'center'}}>
 
-                <div className='painelHeader flex-center bordaFina' style={{backgroundColor:'', width: "90%", height: "27%"}}>
+                <div className='painelHeader flex-center bordaFina' style={{backgroundColor:'', width: "90%", height: "27%", boxShadow: "-4px 4px 10px #000"}}>
 
                     <div className='linhaCima flex-center' style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'start', backgroundColor:"#389c35", width: "100%", height: "27%", borderRadius: "8px 8px 0px 0px"}}>
                         <div style={{width: "70%", borderBottomWidth: "0px"}}>Paciente Atual:</div>
@@ -115,7 +115,7 @@ export default function Painel(){
 
 
 
-                <div className='painelBody flex-center bordaFina' style={{backgroundColor:'inherit', width: "90%", height: "73%", flexDirection: 'column', justifyContent: 'start'}}>
+                <div className='painelBody flex-center bordaFina' style={{backgroundColor:'inherit', width: "90%", height: "73%", flexDirection: 'column', justifyContent: 'start', boxShadow: "-4px 4px 10px #000"}}>
 
                         <div className='legendasPainelBody flex-center' style={{backgroundColor: "#389c35"}}>
                                 <span style={{width:"70%"}}>Ultimas Chamadas</span>
@@ -133,20 +133,6 @@ export default function Painel(){
                                 }) : "ninguem"
                             }
 
-
-                        {/* renderiza os pacientes */}
-                        {/* {
-                            dadosPainel.length > 0 ?
-                            dadosPainel.map((itemListaChamadas, idx) => {
-                                return(
-                                    <div key={idx}>
-                                        <p>{itemListaChamadas.NomeUsuario}</p>
-                                        <button onClick={async()=> await painelControler.falarPaciente(itemListaChamadas.NomeUsuario, itemListaChamadas.DscSiglaSala)}>chamar</button>
-                                    </div>
-                                )
-                            }) :
-                            ""
-                        } */}
 
                     </div>
 
