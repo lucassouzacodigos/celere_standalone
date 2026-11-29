@@ -45,7 +45,7 @@ function Home() {
 		const response = await window.electron.dadosLogin()
 		const FAST_SessionId = await window.electron.getFastMedicSession()
 		setDados(response)
-		console.log(response)
+		console.log("dados login", response)
 		setFAST_SessionId(FAST_SessionId)
 
 		if (response){
@@ -65,7 +65,6 @@ function Home() {
 			setNome(nome.trim())
 			setOcupacao(ocupacao.trim())
 			setUnidade(unidade.trim())
-			console.log("setos ocoorios")
 		} else {
 			alert("erro ao pegar os dados do login")
 		}
@@ -142,7 +141,6 @@ function Home() {
 			setNome(nome.trim())
 			setOcupacao(ocupacao.trim())
 			setUnidade(unidade.trim())
-			console.log("dados definidos")
 
 		})
 		async function getVersion() {

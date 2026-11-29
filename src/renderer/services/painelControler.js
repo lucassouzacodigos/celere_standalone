@@ -62,6 +62,24 @@ async function falarPaciente(nome, sala) {
         return;
     }
 
+    const beepAudio = await window.electron.tocarBeep();
+    const beepUrl = URL.createObjectURL(
+        new Blob([new Uint8Array(beepAudio)], { type: "audio/mpeg" })
+    );
+
+    try {
+        await new Promise((resolve, reject) => {
+            const audioBeep = new Audio(beepUrl);
+            audioBeep.onended = resolve;
+            audioBeep.onerror = () => reject(new Error("Falha ao reproduzir o beep do painel"));
+            audioBeep.play().catch(reject);
+        });
+    } finally {
+        URL.revokeObjectURL(beepUrl);
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 250));
+
     const blob = new Blob(
         [new Uint8Array(resultado.audio)],
         { type: "audio/mpeg" }

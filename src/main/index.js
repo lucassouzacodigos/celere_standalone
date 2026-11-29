@@ -4,6 +4,7 @@ import { PDFParse } from 'pdf-parse'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { autoUpdater } from 'electron-updater'
 import icon from '../../resources/icon.png?asset'
+import beepAsset from '../../resources/beeptdx.mp3?asset'
 import {buscarProfissional} from './scripts/buscarProfissionais'
 import * as cheerio from 'cheerio'
 import dotenv from 'dotenv'
@@ -882,6 +883,10 @@ app.whenReady().then(async () => {
 
   //GERADOR DE VOZ, PAINEL
 
+
+  ipcMain.handle("tts:beep", async () => {
+      return fs.promises.readFile(beepAsset);
+  });
 
   ipcMain.handle("tts:falar", async (event, texto) => {
       try {

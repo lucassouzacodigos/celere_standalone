@@ -58,6 +58,53 @@
   color: #fff;
 }
 
+.painelContent{
+  background-color: lightgray;
+  width: 100%;
+  height: 85%;
+  align-items: start;
+  padding: 1%;
+  font-size: calc(10px + 1vw + 1vh);
+  font-weight: bold;
+}
+
+.painelHeader{
+  flex-direction: column;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 15%;
+  margin-bottom: 1%;
+
+}
+
+
+.painelBody{
+  overflow-y: auto;
+  background-color: inherit;
+}
+
+.legendasPainelBody{
+  height: 50px;
+  width: 100%;
+  padding: 1%;
+
+}
+
+.painelChamadasItem{
+  background-color: inherit;
+  width: 100%;
+  height: calc(50px + (100%/6));
+  padding: 1%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid black;
+  transition: all 200ms ease;
+}
+
 /* .displayCard{
   background: linear-gradient(to top right, #2faa4d, rgb(170, 226, 188));
   text-align: center;
@@ -214,6 +261,11 @@
   border-radius: 10px;
   background: #1f1f1f;
   color: #fff;
+}
+
+.bordaFina{
+  border: 1px solid #000;
+  border-radius: 10px;
 }
 
 .selecaoProfissionalModal h2,
