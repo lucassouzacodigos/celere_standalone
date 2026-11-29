@@ -100,8 +100,11 @@ export default function Painel(){
                     </div>
 
                     <div className='linhaBaixo flex-center' style={{color:"red", flexDirection: 'row', alignItems: 'center', justifyContent: 'start', backgroundColor:"", width: "100%", height: "73%"}}>
-                        <div style={{width: "70%"}}>{dadosPainel[0]?.NomeUsuario}</div>
-                        <div style={{borderLeft: "1px solid black", width: "20%"}} >{dadosPainel[0]?.DscSiglaSala} | {dadosPainel[0]?.DataChamadaPainelSimples} </div>
+                        <div style={{width: "70%", padding:"1%"}}>{dadosPainel[0]?.NomeUsuario}</div>
+                        <div style={{borderLeft: "1px solid black", width: "30%", height: "100%", alignItems: 'center', justifyContent: 'center', display: 'flex', flexDirection: 'column', backgroundColor:"transparent"}} >
+                            <p style={{}}>{dadosPainel[0]?.DscSiglaSala}</p>
+                            <p>{dadosPainel[0]?.DataChamadaPainelSimples}</p> 
+                        </div>
                     </div>
 
                 </div>
@@ -120,15 +123,15 @@ export default function Painel(){
                                 <span style={{width:"15%"}}>Hora</span>
                         </div>
 
-                        {
-                            dadosPainel.length > 0 ?
-                            dadosPainel.map((itemListaChamada, idx) => {
-                                if (idx == 0) return
-                                return(
-                                    <PainelChamadasItem key={`${itemListaChamada?.DataChamadaPainelCompleta}`} keysend={idx} nome={itemListaChamada?.NomeUsuario} sala={itemListaChamada?.DscSiglaSala} hora={itemListaChamada?.DataChamadaPainelSimples} />
-                                )
-                            }) : "ninguem"
-                        }
+                            {
+                                dadosPainel.length > 0 ?
+                                dadosPainel.map((itemListaChamada, idx) => {
+                                    if (idx == 0) return
+                                    return(
+                                        <PainelChamadasItem key={`${itemListaChamada?.DataChamadaPainelCompleta}`} keysend={idx} nome={itemListaChamada?.NomeUsuario} sala={itemListaChamada?.DscSiglaSala} hora={itemListaChamada?.DataChamadaPainelSimples} />
+                                    )
+                                }) : "ninguem"
+                            }
 
 
                         {/* renderiza os pacientes */}
