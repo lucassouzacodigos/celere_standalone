@@ -14,7 +14,7 @@ export default function HasUpdate(){
                 <img className='logo' src={logo} style={{width: 150, height: 150}} alt="" />
 
                 <h1>Uma nova versão esta disponível</h1>
-                <h3>o sistema sera atualizado em alguns instantes</h3>
+                <h3>o sistema sera atualizado em alguns instantes.</h3>
                 
                 <div style={{marginTop:50}}>
                     <Spinner width={50} height={50} />
