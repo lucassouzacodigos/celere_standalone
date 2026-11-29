@@ -12,7 +12,6 @@ import path from "node:path";
 import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { definirUnidade } from '../renderer/services/dbcursor'
-import { PiperNativeTTS } from 'pipertts'
 import { EdgeTTS } from 'node-edge-tts'
 
 
@@ -27,7 +26,6 @@ let dadoslogin
 let mainWindow
 let dadosLoginFormatados
 let hasUpdate = false
-let piperInstance = null
 
 const baseUrl = "https://sistema.saudepublica.digital"
 
