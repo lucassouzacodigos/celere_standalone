@@ -7,14 +7,17 @@ export default function PainelChamadasItem({nome, sala, hora, keysend, test}){
     
     
     return(
-        <div
-        className="painelChamadasItem"
-        style={{backgroundColor: keysend % 2 == 0 ? "white" : "#d9ebd9"}}
+        <motion.div
+            className="painelChamadasItem"
+            style={{ backgroundColor: keysend % 2 == 0 ? "white" : "#d9ebd9" }}
+            initial={{opacity: 0 }}
+            animate={{opacity: 1 }}
+            transition={{ duration: 0.8 }}
         >
             <span style={{width:"70%", alignItems:"start"}}>{nome}</span>
             <span style={{width:"15%", borderLeft:"1px solid #000", height:"100%"}}>{sala}</span>
             <span style={{width:"15%", borderLeft:"1px solid #000", height:"100%"}}>{hora}</span>
-        </div>
+        </motion.div>
     )
 
 }

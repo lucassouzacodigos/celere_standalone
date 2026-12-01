@@ -145,10 +145,12 @@ export default function Painel(){
                                 dadosPainel.map((itemListaChamada, idx) => {
                                     if (idx == 0) return
                                     return(
-                                        <PainelChamadasItem key={itemListaChamada?.DataChamadaPainelCompleta || idx} 
-                                        keysend={idx} nome={itemListaChamada?.NomeUsuario} 
-                                        sala={itemListaChamada?.DscSiglaSala} 
-                                        hora={itemListaChamada?.DataChamadaPainelSimples} />
+                                        <AnimatePresence>
+                                            <PainelChamadasItem key={itemListaChamada?.DataChamadaPainelCompleta || idx} 
+                                            keysend={idx} nome={itemListaChamada?.NomeUsuario} 
+                                            sala={itemListaChamada?.DscSiglaSala} 
+                                            hora={itemListaChamada?.DataChamadaPainelSimples} />
+                                        </AnimatePresence>
                                     )
                                 }) : "ninguem"
                             }
