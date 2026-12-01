@@ -25,6 +25,7 @@ function valoresIguais(a, b) {
 
 export default function Painel(){
 
+    const [dadosLogin, setDadosLogin] = useState({})
     const [dadosPainel, setDadosPainel] = useState([])
     const dadosPainelRef = useRef([])
 
@@ -55,6 +56,14 @@ export default function Painel(){
 
 
     useEffect(() => {
+        async function getDadosLogin(){
+            const response = await window.electron.getDadosFormatados()
+            setDadosLogin(response)
+            console.log(response)
+        }
+        if (dadosLogin[0] == undefined){
+            getDadosLogin()
+        }
         handleAtualizaChamadas()
     }, [])
 
@@ -67,7 +76,7 @@ export default function Painel(){
             if (dadosPainel[0] == undefined ) return
             await painelControler.falarPaciente(dadosPainel[0]?.NomeUsuario, dadosPainel[0]?.DscSiglaSala)
         }
-        // falarNovoPaciente()
+        falarNovoPaciente()
     }, [dadosPainel])
 
 
@@ -85,12 +94,20 @@ export default function Painel(){
     return(
         <div className='container' style={{backgroundColor: "white", color: "black", justifyContent: 'end', flexDirection: 'column'}}>
             <HomeButton/>
+
+            
+            <div className='painelPageHeader flex-center'>
+                    {dadosLogin.unidade}
+
+            </div>
+
+
             {/* <button onClick={handlePing}>att infos painel?</button>
             <button onClick={handleAtualizaTempoEspera}>atualizatempoespera</button>
             <button onClick={handleValidaGrid}>validagrid</button>
             <button onClick={handleAtualizaChamadas}>atualizachamadas</button> */}
 
-            <div className='painelContent flex-center' style={{backgroundColor:'#ffffff', flexDirection: "column", alignItems: 'center'}}>
+            <div className='painelContent flex-center' style={{backgroundColor:'#fff', flexDirection: "column", alignItems: 'center'}}>
 
                 <div className='painelHeader flex-center bordaFina' style={{backgroundColor:'', width: "90%", height: "27%", boxShadow: "-4px 4px 10px #000"}}>
 
@@ -128,7 +145,10 @@ export default function Painel(){
                                 dadosPainel.map((itemListaChamada, idx) => {
                                     if (idx == 0) return
                                     return(
-                                        <PainelChamadasItem key={`${itemListaChamada?.DataChamadaPainelCompleta}`} keysend={idx} nome={itemListaChamada?.NomeUsuario} sala={itemListaChamada?.DscSiglaSala} hora={itemListaChamada?.DataChamadaPainelSimples} />
+                                        <PainelChamadasItem key={itemListaChamada?.DataChamadaPainelCompleta || idx} 
+                                        keysend={idx} nome={itemListaChamada?.NomeUsuario} 
+                                        sala={itemListaChamada?.DscSiglaSala} 
+                                        hora={itemListaChamada?.DataChamadaPainelSimples} />
                                     )
                                 }) : "ninguem"
                             }

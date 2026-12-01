@@ -3,7 +3,7 @@
 import '../assets/main.css'
 import { motion } from 'motion/react'
 
-export default function PainelChamadasItem({nome, sala, hora, keysend}){
+export default function PainelChamadasItem({nome, sala, hora, keysend, test}){
     
     
     return(

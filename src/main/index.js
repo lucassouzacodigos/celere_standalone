@@ -5,6 +5,7 @@ import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import { autoUpdater } from 'electron-updater'
 import icon from '../../resources/icon.png?asset'
 import beepAsset from '../../resources/beeptdx.mp3?asset'
+import beepAsset2 from '../../resources/bip.mp3?asset'
 import {buscarProfissional} from './scripts/buscarProfissionais'
 import * as cheerio from 'cheerio'
 import dotenv from 'dotenv'
@@ -885,7 +886,7 @@ app.whenReady().then(async () => {
 
 
   ipcMain.handle("tts:beep", async () => {
-      return fs.promises.readFile(beepAsset);
+      return fs.promises.readFile(beepAsset2);
   });
 
   ipcMain.handle("tts:falar", async (event, texto) => {

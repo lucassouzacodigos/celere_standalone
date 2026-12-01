@@ -195,10 +195,18 @@ function Home() {
 				<button onClick={buscarProfissional}>Buscar Profissional</button>
 				<button onClick={() => navigate('/testandopesquisa')}>Barra de pesquisa WIP</button> */}
 				<button onClick={openLoginPage}>{dados? "Atualizar Login" : "Login"}</button>
-				<button onClick={() => navigate('/ConsultarAgendas')}>Agendar consultas</button>
-				<button onClick={() => navigate('/AgendarColetas')}>Agendar Coletas</button>
-				<button onClick={() => navigate('/Filas')}>Filas Atendimento</button>
-				<button onClick={() => navigate('/Painel')}>Painel</button>
+
+				{
+					dados?
+					<>
+						<button onClick={() => navigate('/ConsultarAgendas')}>Agendar consultas</button>
+						<button onClick={() => navigate('/AgendarColetas')}>Agendar Coletas</button>
+						<button onClick={() => navigate('/Filas')}>Filas Atendimento</button>
+						<button onClick={() => navigate('/Painel')}>Painel</button>
+					</>
+					: null
+				}
+				
 				{nome?.toLowerCase().includes("celere") && <button className='analyticsBtn' onClick={() => navigate('/Analytics')}>Relatorios</button>}
 
 				{/* //EASTER EGGS */}

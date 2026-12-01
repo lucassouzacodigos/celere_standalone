@@ -53,7 +53,7 @@ async function atualizaChamadas() {
 }
 
 async function falarPaciente(nome, sala) {
-    const texto = `${nome},${sala}`;
+    const texto = `${nome},Comparecer a ${sala}`;
 
     const resultado = await window.electron.falar(texto);
 
@@ -78,7 +78,7 @@ async function falarPaciente(nome, sala) {
         URL.revokeObjectURL(beepUrl);
     }
 
-    await new Promise(resolve => setTimeout(resolve, 250));
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
     const blob = new Blob(
         [new Uint8Array(resultado.audio)],
