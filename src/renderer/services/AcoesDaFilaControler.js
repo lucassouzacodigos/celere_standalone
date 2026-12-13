@@ -82,26 +82,7 @@ export async function retornaDadosLogado(){
     const response = await window.electron.simplePostRequest(endpoint, fastSession)
     return response
 
-// EXEMPLO DE DADOS RETURNADOS PELO ENDPOINT ACIMA
-// {
-//   "CodEstabelecimento": 238,
-//   "NomeEstabelecimento": "PRONTO SOCORRO CENTRAL",
-//   "NomeProfissional": "LUCAS BRAGA CELERE TECNOLOGIA",
-//   "Login": "44957764875",
-//   "DescricaoModulo": "Módulo Atendimento",
-//   "CodModulo": 2,
-//   "DescricaoSubModulo": " Pronto Atendimento",
-//   "CodSubModulo": 2,
-//   "NomeOrgao": "PREFEITURA DE EMBU DAS ARTES",
-//   "CodMunicipioCliente": 90,
-//   "CodProfissional": 17,
-//   "NumCpfCertificado": null,
-//   "CodFcesProfissionalConselho": 4319,
-//   "CodCbos": 2635,
-//   "IndCertificadoNuvem": false,
-//   "CodFcesOficial": 2077078,
-//   "Preceptorado": false
-// }
+
 }
 
 export async function preparaRelatorio(CodUsuario) {

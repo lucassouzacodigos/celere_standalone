@@ -18,6 +18,7 @@ if (process.contextIsolated) {
   //mediador de funcoes
   window.electron = {
     openLoginPage: () => ipcRenderer.send('open-login-page'),
+    definirUnidadeLogin: (nome, unidade) => ipcRenderer.send('definir-unidade-login', nome, unidade),
     consoleLogCookies: () => ipcRenderer.send('console-log-cookies'),
     getFastMedicSession: () => ipcRenderer.invoke('get-fast-medic-session'),
     dadosLogin: () => ipcRenderer.invoke('dados-login'),

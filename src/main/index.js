@@ -1,4 +1,4 @@
-import { app, shell, BrowserWindow, ipcMain, session } from 'electron'
+import { app, shell, BrowserWindow, ipcMain, session, dialog } from 'electron'
 import { join } from 'path'
 import { PDFParse } from 'pdf-parse'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
@@ -167,6 +167,17 @@ app.whenReady().then(async () => {
     return dadoslogin
   })
 
+  ipcMain.on('definir-unidade-login', (_event, nome, unidade) => {
+    if (typeof nome !== 'string' || typeof unidade !== 'string') {
+      console.error('[login] Não foi possível salvar a unidade: dados inválidos')
+      return
+    }
+
+    definirUnidade(nome, unidade).catch((error) => {
+      console.error('[login] Falha ao salvar dados do login:', error)
+    })
+  })
+
   ipcMain.handle('get-dados-formatados', () => {
     return dadosLoginFormatados
   })
@@ -209,7 +220,43 @@ app.whenReady().then(async () => {
       }
     })
 
-    loginWindow.loadURL(`${baseUrl}/celere.embudasartes`)
+    loginWindow.webContents.on('did-fail-load', async (_event, errorCode, errorDescription, validatedURL, isMainFrame) => {
+      if (!isMainFrame || errorCode === -3) return
+
+      const failedUrl = new URL(validatedURL)
+      failedUrl.username = ''
+      failedUrl.password = ''
+      failedUrl.search = ''
+      failedUrl.hash = ''
+
+      let resolvedProxy = 'Não foi possível consultar'
+      try {
+        resolvedProxy = await loginWindow.webContents.session.resolveProxy(validatedURL)
+      } catch (error) {
+        console.error('[login] Falha ao consultar o proxy:', error)
+      }
+
+      const detail = [
+        `Código: ${errorCode}`,
+        `Descrição: ${errorDescription}`,
+        `URL: ${failedUrl.toString()}`,
+        `Página principal: ${isMainFrame}`,
+        `Proxy: ${resolvedProxy}`,
+        `Electron: ${process.versions.electron}`,
+        `Chromium: ${process.versions.chrome}`,
+        `User-Agent: ${loginWindow.webContents.getUserAgent()}`
+      ].join('\n')
+
+      console.error('[login] Falha ao carregar página:', detail)
+      dialog.showMessageBox(loginWindow, {
+        type: 'error',
+        title: 'Falha ao carregar login',
+        message: 'Não foi possível carregar a página de login.',
+        detail
+      })
+    })
+
+    loginWindow.loadURL(`${baseUrl}/celere.embudasartes/`)
 
     loginWindow.webContents.on("did-finish-load", () => {
       // [REDACTED]
@@ -222,26 +269,26 @@ app.whenReady().then(async () => {
         `)
 
       loginWindow.webContents.executeJavaScript(`
-          new Promise((resolve) => {
-              document.querySelector(".btn.-enter").addEventListener("click", () => {
-                  const nome = document.querySelector("#inputUsuario").value;
-                  const unidade = document.querySelector("#inputSenha").value;
+          if (!document.documentElement.dataset.celereLoginListenerInstalled) {
+            document.documentElement.dataset.celereLoginListenerInstalled = "true";
+            document.addEventListener("click", (event) => {
+              if (!(event.target instanceof Element) || !event.target.closest(".btn.-enter")) return;
 
-                  resolve({ nome, unidade });
-              });
-          });
-      `).then(({ nome, unidade }) => {
-          definirUnidade(nome, unidade);
-      });
+              const nome = document.querySelector("#inputUsuario").value;
+              const unidade = document.querySelector("#inputSenha").value;
+              window.electron.definirUnidadeLogin(nome, unidade);
+            }, true);
+          }
+      `)
       
     })
 
     loginWindow.webContents.on("did-navigate", async (event, url) => {
-      console.log(url)
+      // console.log(url)
       const cookies = await session
       .fromPartition("persist:saude-session")
       .cookies.get({})
-      console.log(cookies)
+      // console.log(cookies)
 
       
       
@@ -253,7 +300,7 @@ app.whenReady().then(async () => {
               [...document.querySelectorAll('.greeting-text')]
                   .map(el => el.textContent.trim());
           `);
-          console.log(textos)
+          console.log("textos", textos)
 
           await sendDadosUnidade(textos)
 

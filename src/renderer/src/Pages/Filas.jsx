@@ -13,6 +13,7 @@ export default function Filas(){
     
     const [teste, setTeste] = useState()
     const [filas, setFilas] = useState([])
+    const [filaAtualSelecionadaObj, setfilaAtualSelecionadaObj] = useState({})
     const [filaAtualRender, setFilaAtualRender] = useState({})
 
     //roda toda vez que a pagina carrega
@@ -31,8 +32,10 @@ export default function Filas(){
     //roda ao clicar em uma fila
     const handleFilaSelection = async (filaSelecionada) => {
         const response = await filaControler.getPacientesFila(filaSelecionada)
-        console.log(response)
+        // console.log("fila selecionada", filaSelecionada)
+        // console.log("handle fila select", response)
         setFilaAtualRender(response)
+        setfilaAtualSelecionadaObj(filaSelecionada)
     }
 
     const handleGerarPdfUltimoProntuario = async (CodUsuario) => {
@@ -43,6 +46,15 @@ export default function Filas(){
 
     const handleTirarPacientedaFila = async (dadosPacienteNaFila) => {
         await filaControler.tirarDaFila(dadosPacienteNaFila)
+        const response = await filaControler.getPacientesFila(filaAtualSelecionadaObj)
+        setFilaAtualRender(response)
+    }
+
+    const handleDeleteFilaInteira = async () => {
+        console.log("todos pacientes", filaAtualRender)
+        for (const paciente of filaAtualRender) {
+            await filaControler.tirarDaFila(paciente)
+        }
     }
 
 
@@ -97,7 +109,7 @@ export default function Filas(){
                                     <span style={{marginLeft: 5, backgroundColor: "", width: "10%", alignSelf: "center"}}>{elementosNome[3]??""}</span>
                                     {elementosNome[4] && <span style={{marginLeft: 5, backgroundColor: "", width: "auto", }}>{elementosNome[4]}</span>}
                                     {elementosNome[5] && <span style={{marginLeft: 5, backgroundColor: "", width: "auto"}}>{elementosNome[5]}</span>}
-                                    {/* <button onClick={() => handleTirarPacientedaFila(paciente)}>deletarfila</button> */}
+                                    <button onClick={() => handleTirarPacientedaFila(paciente)}>deletarfila</button>
                                     <button onClick={() => handleGerarPdfUltimoProntuario(paciente.CodUsuario)}>Imprimir ficha</button>
                                 </div>
                             </div>
